@@ -1,0 +1,5 @@
+body { background: #f5f7fb; }
+.card { box-shadow: 0 4px 10px rgba(16,24,40,0.04); }
+.muted { color: #6c757d; }
+.json-out { background:#fff; border:1px solid #e9ecef; padding:8px; max-height:260px; overflow:auto; }
+.clickable-row { cursor: pointer; }
