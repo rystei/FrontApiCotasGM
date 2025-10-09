@@ -2,21 +2,30 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Consulta de Cotas</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
+  <header>
     <h1>Consulta de Cotas</h1>
+  </header>
 
-    <div class="search-box">
-      <input type="text" id="usuario" placeholder="Digite o código do usuário (cd_usuario)">
-      <button id="buscar">Buscar</button>
-    </div>
+  <main>
+    <section class="input-section">
+      <input type="text" id="cdUsuario" placeholder="Digite o código do usuário...">
+      <button id="buscarBtn">Buscar</button>
+      <div class="view-toggle">
+        <button id="tabelaView" class="active">Tabela</button>
+        <button id="listaView">Lista</button>
+      </div>
+    </section>
 
-    <ul id="cotas-list"></ul>
-  </div>
+    <section id="resultado"></section>
+  </main>
+
+  <footer>
+    <p>© 2025 Sistema de Cotas - Desenvolvido por Rystei</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
