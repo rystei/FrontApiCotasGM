@@ -122,7 +122,7 @@ function renderizar(cotas) {
 }
 
 function renderFase(flag) {
-  return flag ? "✅" : "🔵";
+  return flag ? "✅" : "⚫";
 }
 
 function faseBadge(flag) {
