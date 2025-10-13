@@ -5,10 +5,13 @@ const tabelaView = document.getElementById("tabelaView");
 const listaView = document.getElementById("listaView");
 
 const cardsResumo = document.getElementById("cardsResumo");
+
 const totalCotas = document.getElementById("totalCotas");
-const totalPreAnalise = document.getElementById("totalPreAnalise");
-const totalAnaliseAprovada = document.getElementById("totalAnaliseAprovada");
-const totalAutorizado = document.getElementById("totalAutorizado");
+const totalEntregaDoc = document.getElementById("totalEntregaDoc");
+const totalExigencias = document.getElementById("totalExigencias");
+const totalCadastroAprovado = document.getElementById("totalCadastroAprovado");
+const totalEmissaoFaturamento = document.getElementById("totalEmissaoFaturamento");
+const totalPagamentoCredito = document.getElementById("totalPagamentoCredito");
 
 let modoTabela = true;
 
@@ -59,61 +62,67 @@ function renderizar(cotas) {
 
   if (modoTabela) {
     resultado.innerHTML = `
-    <table class="table table-striped table-hover align-middle bg-white rounded shadow-sm">
-      <thead class="table-primary" style="background-color: var(--azul-1) !important; color: white;">
-        <tr>
-          <th>Grupo</th>
-          <th>Cota</th>
-          <th class="text-center">Pré-análise</th>
-          <th class="text-center">Análise Aprovada</th>
-          <th class="text-center">Autorizado</th>
-          <th class="text-center">Progresso</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${cotas.map(c => {
-          const progresso = calcularProgresso(c.fase);
-          return `
-            <tr>
-              <td>${c.cd_grupo}</td>
-              <td>${c.cd_cota}</td>
-              <td class="text-center">${renderFase(c.fase.pre_analise)}</td>
-              <td class="text-center">${renderFase(c.fase.analise_aprovada)}</td>
-              <td class="text-center">${renderFase(c.fase.autorizado)}</td>
-              <td>
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" style="width: ${progresso}%" aria-valuenow="${progresso}" aria-valuemin="0" aria-valuemax="100">
-                    ${progresso}%
+      <table class="table table-striped table-hover align-middle bg-white rounded shadow-sm">
+        <thead style="background-color: var(--azul-1); color: white;">
+          <tr>
+            <th>Grupo</th>
+            <th>Cota</th>
+            <th class="text-center">Entrega Doc Cadastro</th>
+            <th class="text-center">Exigências</th>
+            <th class="text-center">Cadastro Aprovado</th>
+            <th class="text-center">Emissão Faturamento</th>
+            <th class="text-center">Pagamento Crédito</th>
+            <th class="text-center">Progresso</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${cotas.map(c => {
+            const progresso = calcularProgresso(c.fase);
+            return `
+              <tr>
+                <td>${c.cd_grupo}</td>
+                <td>${c.cd_cota}</td>
+                <td class="text-center">${renderFase(c.fase.entrega_doc_cadastro)}</td>
+                <td class="text-center">${renderFase(c.fase.exigencias_pendencia)}</td>
+                <td class="text-center">${renderFase(c.fase.cadastro_aprovado)}</td>
+                <td class="text-center">${renderFase(c.fase.emissao_faturamento)}</td>
+                <td class="text-center">${renderFase(c.fase.pagamento_credito)}</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress-bar" style="width: ${progresso}%;">
+                      ${progresso}%
+                    </div>
                   </div>
-                </div>
-              </td>
-            </tr>`;
-        }).join("")}
-      </tbody>
-    </table>`;
+                </td>
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
   } else {
     resultado.innerHTML = cotas.map(c => {
       const progresso = calcularProgresso(c.fase);
       return `
-      <div class="card mb-2 shadow-sm">
-        <div class="card-body">
-          <h5 class="card-title">Grupo ${c.cd_grupo} - Cota ${c.cd_cota}</h5>
-          <div class="d-flex gap-2 mt-2 mb-2">
-            <span class="badge bg-${faseBadge(c.fase.pre_analise)}">Pré-análise</span>
-            <span class="badge bg-${faseBadge(c.fase.analise_aprovada)}">Aprovada</span>
-            <span class="badge bg-${faseBadge(c.fase.autorizado)}">Autorizado</span>
+        <div class="card mb-2 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Grupo ${c.cd_grupo} - Cota ${c.cd_cota}</h5>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span class="badge bg-${faseBadge(c.fase.entrega_doc_cadastro)}">Entrega Doc</span>
+              <span class="badge bg-${faseBadge(c.fase.exigencias_pendencia)}">Exigências</span>
+              <span class="badge bg-${faseBadge(c.fase.cadastro_aprovado)}">Cadastro Aprovado</span>
+              <span class="badge bg-${faseBadge(c.fase.emissao_faturamento)}">Emissão Fat.</span>
+              <span class="badge bg-${faseBadge(c.fase.pagamento_credito)}">Pag. Crédito</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar" style="width: ${progresso}%;">${progresso}%</div>
+            </div>
           </div>
-          <div class="progress">
-            <div class="progress-bar" style="width: ${progresso}%;">${progresso}%</div>
-          </div>
-        </div>
-      </div>`;
+        </div>`;
     }).join("");
   }
 }
 
 function renderFase(flag) {
-  return flag ? "✅" : "❌";
+  return flag ? "✅" : "🔵";
 }
 
 function faseBadge(flag) {
@@ -121,16 +130,23 @@ function faseBadge(flag) {
 }
 
 function calcularProgresso(fase) {
-  let progresso = 0;
-  if (fase.pre_analise) progresso += 33;
-  if (fase.analise_aprovada) progresso += 33;
-  if (fase.autorizado) progresso += 34;
-  return progresso;
+  const fases = [
+    fase.entrega_doc_cadastro,
+    fase.exigencias_pendencia,
+    fase.cadastro_aprovado,
+    fase.emissao_faturamento,
+    fase.pagamento_credito
+  ];
+  const totalFases = fases.length;
+  const concluidas = fases.filter(f => f).length;
+  return Math.round((concluidas / totalFases) * 100);
 }
 
 function atualizarCards(cotas) {
   totalCotas.textContent = cotas.length;
-  totalPreAnalise.textContent = cotas.filter(c => c.fase.pre_analise).length;
-  totalAnaliseAprovada.textContent = cotas.filter(c => c.fase.analise_aprovada).length;
-  totalAutorizado.textContent = cotas.filter(c => c.fase.autorizado).length;
+  totalEntregaDoc.textContent = cotas.filter(c => c.fase.entrega_doc_cadastro).length;
+  totalExigencias.textContent = cotas.filter(c => c.fase.exigencias_pendencia).length;
+  totalCadastroAprovado.textContent = cotas.filter(c => c.fase.cadastro_aprovado).length;
+  totalEmissaoFaturamento.textContent = cotas.filter(c => c.fase.emissao_faturamento).length;
+  totalPagamentoCredito.textContent = cotas.filter(c => c.fase.pagamento_credito).length;
 }

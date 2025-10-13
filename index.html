@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Consulta de Cotas</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="text-center py-3 bg-primary text-white shadow">
@@ -14,7 +14,7 @@
   <main class="container my-4">
     <!-- === INPUT SECTION === -->
     <section class="input-section d-flex gap-2 align-items-center mb-4">
-      <input type="text" id="cdUsuario" class="form-control" placeholder="Digite o código do usuário...">
+      <input type="text" id="cdUsuario" class="form-control" placeholder="Digite o código do usuário..." />
       <button id="buscarBtn" class="btn btn-primary">Buscar</button>
       <div class="btn-group ms-auto">
         <button id="tabelaView" class="btn btn-outline-primary active">Tabela</button>
@@ -23,36 +23,58 @@
     </section>
 
     <!-- === DASHBOARD CARDS === -->
+    <!-- mantém d-none até ter resultado -->
     <section id="cardsResumo" class="row g-3 mb-4 d-none">
-      <div class="col-md-3">
-        <div class="card text-center shadow-sm border-start border-info border-4">
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
           <div class="card-body">
             <h4 id="totalCotas">0</h4>
             <p class="text-muted mb-0">Total de Cotas</p>
           </div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="card text-center shadow-sm border-start border-success border-4">
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
           <div class="card-body">
-            <h4 id="totalPreAnalise">0</h4>
-            <p class="text-muted mb-0">Pré-análise</p>
+            <h4 id="totalEntregaDoc">0</h4>
+            <p class="text-muted mb-0">Entrega Doc Cadastro</p>
           </div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="card text-center shadow-sm border-start border-warning border-4">
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
           <div class="card-body">
-            <h4 id="totalAnaliseAprovada">0</h4>
-            <p class="text-muted mb-0">Análise Aprovada</p>
+            <h4 id="totalExigencias">0</h4>
+            <p class="text-muted mb-0">Exigências</p>
           </div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="card text-center shadow-sm border-start border-info border-4">
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
           <div class="card-body">
-            <h4 id="totalAutorizado">0</h4>
-            <p class="text-muted mb-0">Autorizado</p>
+            <h4 id="totalCadastroAprovado">0</h4>
+            <p class="text-muted mb-0">Cadastro Aprovado</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
+          <div class="card-body">
+            <h4 id="totalEmissaoFaturamento">0</h4>
+            <p class="text-muted mb-0">Emissão Faturamento</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm border-start border-primary border-4">
+          <div class="card-body">
+            <h4 id="totalPagamentoCredito">0</h4>
+            <p class="text-muted mb-0">Pagamento Crédito</p>
           </div>
         </div>
       </div>
