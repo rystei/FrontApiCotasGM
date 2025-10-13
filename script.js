@@ -4,7 +4,13 @@ const resultado = document.getElementById("resultado");
 const tabelaView = document.getElementById("tabelaView");
 const listaView = document.getElementById("listaView");
 
-let modoTabela = true; // alternar entre tabela e lista
+const cardsResumo = document.getElementById("cardsResumo");
+const totalCotas = document.getElementById("totalCotas");
+const totalPreAnalise = document.getElementById("totalPreAnalise");
+const totalAnaliseAprovada = document.getElementById("totalAnaliseAprovada");
+const totalAutorizado = document.getElementById("totalAutorizado");
+
+let modoTabela = true;
 
 tabelaView.addEventListener("click", () => {
   modoTabela = true;
@@ -35,8 +41,9 @@ async function buscarCotas() {
     const data = await response.json();
 
     renderizar(data);
+    atualizarCards(data);
   } catch (error) {
-    resultado.innerHTML = `<p style="color: red;">Erro ao carregar cotas.</p>`;
+    resultado.innerHTML = `<p class="text-danger">Erro ao carregar cotas.</p>`;
     console.error("Erro ao buscar cotas:", error);
   }
 }
@@ -44,44 +51,64 @@ async function buscarCotas() {
 function renderizar(cotas) {
   if (cotas.length === 0) {
     resultado.innerHTML = `<p>Nenhuma cota encontrada.</p>`;
+    cardsResumo.classList.add("d-none");
     return;
   }
 
+  cardsResumo.classList.remove("d-none");
+
   if (modoTabela) {
     resultado.innerHTML = `
-    <table>
-      <thead>
+    <table class="table table-striped table-hover align-middle bg-white rounded shadow-sm">
+      <thead class="table-primary" style="background-color: var(--azul-1) !important; color: white;">
         <tr>
           <th>Grupo</th>
           <th>Cota</th>
-          <th>Pré-análise</th>
-          <th>Análise Aprovada</th>
-          <th>Autorizado</th>
+          <th class="text-center">Pré-análise</th>
+          <th class="text-center">Análise Aprovada</th>
+          <th class="text-center">Autorizado</th>
+          <th class="text-center">Progresso</th>
         </tr>
       </thead>
       <tbody>
-        ${cotas.map(c => `
-          <tr>
-            <td>${c.cd_grupo}</td>
-            <td>${c.cd_cota}</td>
-            <td>${renderFase(c.fase.pre_analise)}</td>
-            <td>${renderFase(c.fase.analise_aprovada)}</td>
-            <td>${renderFase(c.fase.autorizado)}</td>
-          </tr>`).join("")}
+        ${cotas.map(c => {
+          const progresso = calcularProgresso(c.fase);
+          return `
+            <tr>
+              <td>${c.cd_grupo}</td>
+              <td>${c.cd_cota}</td>
+              <td class="text-center">${renderFase(c.fase.pre_analise)}</td>
+              <td class="text-center">${renderFase(c.fase.analise_aprovada)}</td>
+              <td class="text-center">${renderFase(c.fase.autorizado)}</td>
+              <td>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width: ${progresso}%" aria-valuenow="${progresso}" aria-valuemin="0" aria-valuemax="100">
+                    ${progresso}%
+                  </div>
+                </div>
+              </td>
+            </tr>`;
+        }).join("")}
       </tbody>
-    </table>
-    `;
+    </table>`;
   } else {
-    resultado.innerHTML = cotas.map(c => `
-      <div class="lista-item">
-        <h3>Grupo ${c.cd_grupo} - Cota ${c.cd_cota}</h3>
-        <div class="fase-btns">
-          <button style="background:${faseCor(c.fase.pre_analise)}">Pré-análise</button>
-          <button style="background:${faseCor(c.fase.analise_aprovada)}">Aprovada</button>
-          <button style="background:${faseCor(c.fase.autorizado)}">Autorizado</button>
+    resultado.innerHTML = cotas.map(c => {
+      const progresso = calcularProgresso(c.fase);
+      return `
+      <div class="card mb-2 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Grupo ${c.cd_grupo} - Cota ${c.cd_cota}</h5>
+          <div class="d-flex gap-2 mt-2 mb-2">
+            <span class="badge bg-${faseBadge(c.fase.pre_analise)}">Pré-análise</span>
+            <span class="badge bg-${faseBadge(c.fase.analise_aprovada)}">Aprovada</span>
+            <span class="badge bg-${faseBadge(c.fase.autorizado)}">Autorizado</span>
+          </div>
+          <div class="progress">
+            <div class="progress-bar" style="width: ${progresso}%;">${progresso}%</div>
+          </div>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
   }
 }
 
@@ -89,6 +116,21 @@ function renderFase(flag) {
   return flag ? "✅" : "❌";
 }
 
-function faseCor(flag) {
-  return flag ? "green" : "gray";
+function faseBadge(flag) {
+  return flag ? "success" : "secondary";
+}
+
+function calcularProgresso(fase) {
+  let progresso = 0;
+  if (fase.pre_analise) progresso += 33;
+  if (fase.analise_aprovada) progresso += 33;
+  if (fase.autorizado) progresso += 34;
+  return progresso;
+}
+
+function atualizarCards(cotas) {
+  totalCotas.textContent = cotas.length;
+  totalPreAnalise.textContent = cotas.filter(c => c.fase.pre_analise).length;
+  totalAnaliseAprovada.textContent = cotas.filter(c => c.fase.analise_aprovada).length;
+  totalAutorizado.textContent = cotas.filter(c => c.fase.autorizado).length;
 }
