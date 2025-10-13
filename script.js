@@ -67,7 +67,7 @@ function renderizar(cotas) {
           <tr>
             <th>Grupo</th>
             <th>Cota</th>
-            <th class="text-center">Entrega Doc Cadastro</th>
+            <th class="text-center">Entrega Cadastro</th>
             <th class="text-center">Exigências</th>
             <th class="text-center">Cadastro Aprovado</th>
             <th class="text-center">Emissão Faturamento</th>
